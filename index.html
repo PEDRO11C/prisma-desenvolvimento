@@ -3,10 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" href="/favicon.png?v=2">
-<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="description" content="Prisma Desenvolvimento — criação de sites modernos para pequenos negócios e profissionais.">
-<title>Prisma Desenvolvimento</title>
+<link rel="canonical" href="https://prisma-desenvolvimento.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://prisma-desenvolvimento.pages.dev/">
+<meta property="og:title" content="Prisma Desenvolvimento | Criação de sites">
+<meta property="og:description" content="Sites, landing pages e portfólios digitais para pequenos negócios e profissionais.">
+<meta property="og:image" content="https://prisma-desenvolvimento.pages.dev/assets/prisma-social.png">
+<meta property="og:image:alt" content="Marca da Prisma Desenvolvimento">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prisma Desenvolvimento | Criação de sites">
+<meta name="twitter:description" content="Sites, landing pages e portfólios digitais para pequenos negócios e profissionais.">
+<meta name="twitter:image" content="https://prisma-desenvolvimento.pages.dev/assets/prisma-social.png">
+<meta name="twitter:image:alt" content="Marca da Prisma Desenvolvimento">
+<title>Prisma Desenvolvimento | Criação de sites</title>
 <style>
 :root {
   --site-primary:#17191D; --site-on-primary:#F7F7F5; --site-secondary:#292D34;
@@ -97,14 +110,14 @@ footer{padding:28px 0;border-top:1px solid rgba(255,255,255,.08);color:#838A95;f
 .form-card h3,.review-card h3{font-size:22px;margin:0 0 8px}
 .form-intro{color:#A6ABB4;font-size:13px;line-height:1.7;margin:0 0 22px}
 .field{display:flex;flex-direction:column;gap:8px;margin-bottom:15px}
-.field label{font-size:12px;color:#D5D8DE;font-weight:650}
-.field input,.field textarea,.field select{width:100%;background:#101216;color:#F4F4F2;border:1px solid #3A4049;border-radius:8px;padding:13px;outline:none}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:#AAB1BC}
+.field label:not(.star-choice){font-size:12px;color:#D5D8DE;font-weight:650}
+.field input:not(.rating-input),.field textarea,.field select{width:100%;background:#101216;color:#F4F4F2;border:1px solid #3A4049;border-radius:8px;padding:13px;outline:none}
+.field input:not(.rating-input):focus,.field textarea:focus,.field select:focus{border-color:#AAB1BC;outline:2px solid #E7C56B;outline-offset:2px}
 .field textarea{min-height:105px;resize:vertical}
 .field select option{background:#101216}
 .form-submit{width:100%;border:0;margin-top:4px}
 .form-status{font-size:12px;line-height:1.6;margin-top:13px;color:#C8CDD5;min-height:18px}
-.rating-picker{display:flex;gap:7px;align-items:center}
+.rating-picker{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
 .star-choice{border:0;background:transparent;color:#59616D;font-size:30px;line-height:1;padding:2px;cursor:pointer}
 .star-choice.active,.star-choice:hover{color:#E7C56B}
 .rating-hint{font-size:12px;color:#9299A4;margin-left:7px}
@@ -120,9 +133,10 @@ footer{padding:28px 0;border-top:1px solid rgba(255,255,255,.08);color:#838A95;f
 .review-item-stars{color:#E7C56B;font-size:13px;letter-spacing:1px;margin:8px 0}
 .review-comment{font-size:13px;line-height:1.65;color:#B9BEC7;margin:0;overflow-wrap:anywhere}
 .empty-reviews{font-size:13px;color:#9299A4;line-height:1.7;padding:18px 0}
-.review-disclaimer{font-size:11px;color:#777F8B;line-height:1.6;margin-top:15px}
+.review-disclaimer a{text-decoration:underline;overflow-wrap:anywhere}
+.review-disclaimer{font-size:11px;color:#9299A4;line-height:1.6;margin-top:15px}
 @media(max-width:760px){
- .links{display:none}.pricing{grid-template-columns:1fr}.hero{padding:80px 0 72px}section{padding:68px 0}
+ header{height:auto}.nav{flex-wrap:wrap;padding-block:12px;row-gap:8px}.links{order:1;flex:0 0 100%;flex-wrap:wrap;gap:4px 16px}.links a{padding-block:7px}.pricing{grid-template-columns:1fr}.hero{padding:80px 0 72px}section{padding:68px 0}
  .section-head{display:block}.section-head p{margin-top:17px}.services{grid-template-columns:1fr}
  .projects{grid-template-columns:1fr}.process{grid-template-columns:1fr 1fr;row-gap:30px}
  .contact-panel{display:block;padding:30px}.contact-panel .button{margin-top:24px}
@@ -133,18 +147,29 @@ footer{padding:28px 0;border-top:1px solid rgba(255,255,255,.08);color:#838A95;f
  .process{grid-template-columns:1fr}.hero-actions .button{width:100%}
  .footer-inner{display:block;line-height:2}.form-card,.review-card{padding:21px}
 }
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid #E7C56B;outline-offset:3px}
+.skip-link{position:absolute;left:16px;top:8px;z-index:2;background:#F4F4F2;color:#17191D;padding:10px 14px;transform:translateY(-150%)}
+.skip-link:focus{transform:none}
+.visually-hidden,.rating-input{position:absolute;width:1px;height:1px;padding:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.rating-field{min-inline-size:0;border:0;padding:0;margin-inline:0}
+.rating-field legend{padding:0;margin-bottom:8px;color:#D6D9DF;font-size:13px}
+.rating-input:focus-visible+.star-choice{outline:2px solid #E7C56B;outline-offset:2px}
+.rating-picker .star-choice{display:grid;place-items:center;min-width:36px;min-height:40px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app">
 <header>
+ <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
  <div class="container nav">
-  <a class="brand" href="#inicio" aria-label="Prisma Desenvolvimento, início"><span class="logo">P.</span><span>PRISMA<small>DESENVOLVIMENTO</small></span></a>
+  <a class="brand" href="#inicio"><span class="logo" aria-hidden="true">P.</span><span>PRISMA <small>DESENVOLVIMENTO</small></span></a>
   <nav class="links" aria-label="Navegação principal"><a href="#servicos">Serviços</a><a href="#planos">Planos e preços</a><a href="#projetos">Projetos</a><a href="#avaliacoes">Avaliações</a></nav>
   <a class="nav-cta" href="#orcamento">Pedir orçamento <span aria-hidden="true">↗</span></a>
  </div>
 </header>
-<main>
+<main id="conteudo" tabindex="-1">
  <div class="container hero" id="inicio">
   <div class="eyebrow">Soluções digitais com propósito</div>
   <h1>Ideias bem pensadas.<br><span>Presença digital</span> de verdade.</h1>
@@ -163,9 +188,9 @@ footer{padding:28px 0;border-top:1px solid rgba(255,255,255,.08);color:#838A95;f
  <section id="planos"><div class="container">
   <div class="section-head"><div><div class="eyebrow">Investimento transparente</div><h2>Planos para começar.</h2></div><p>Opções acessíveis para pequenos negócios e profissionais. O escopo é combinado antes do início do projeto.</p></div>
   <div class="pricing">
-   <article class="price-card"><div class="service-number">PARA COMEÇAR</div><h3>Essencial</h3><div class="price">R$ 249</div><p>Uma página profissional para apresentar seu negócio e facilitar o contato.</p><ul><li>Landing page de até 5 seções</li><li>Layout responsivo</li><li>Botão de WhatsApp</li><li>Publicação em endereço gratuito</li><li>1 rodada de ajustes</li><li>Prazo estimado: 3 a 5 dias úteis</li></ul><a class="button button-outline" href="https://wa.me/554198883968?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20Plano%20Essencial%20da%20Prisma." target="_blank" rel="noopener">Escolher Essencial ↗</a></article>
-   <article class="price-card featured"><div class="service-number">MAIS COMPLETO</div><h3>Profissional</h3><div class="price">R$ 449</div><p>Mais espaço para apresentar seus serviços, sua empresa e seus diferenciais.</p><ul><li>Até 5 páginas</li><li>Design personalizado</li><li>Layout responsivo</li><li>Botão de WhatsApp</li><li>Formulário de contato</li><li>2 rodadas de ajustes</li><li>Prazo estimado: 5 a 8 dias úteis</li></ul><a class="button button-light" href="https://wa.me/554198883968?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20Plano%20Profissional%20da%20Prisma." target="_blank" rel="noopener">Escolher Profissional ↗</a></article>
-   <article class="price-card"><div class="service-number">VITRINE COMPLETA</div><h3>Premium</h3><div class="price">R$ 699</div><p>Uma apresentação mais completa, com espaço para destacar imagens e trabalhos.</p><ul><li>Até 5 páginas</li><li>Design personalizado</li><li>Galeria de imagens</li><li>Formulário de contato</li><li>Botão de WhatsApp</li><li>3 rodadas de ajustes</li><li>Prazo estimado: 7 a 12 dias úteis</li></ul><a class="button button-outline" href="https://wa.me/554198883968?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20Plano%20Premium%20da%20Prisma." target="_blank" rel="noopener">Escolher Premium ↗</a></article>
+   <article class="price-card"><div class="service-number">PARA COMEÇAR</div><h3>Essencial</h3><div class="price">R$ 249</div><p>Uma página profissional para apresentar seu negócio e facilitar o contato.</p><ul><li>Landing page de até 5 seções</li><li>Layout responsivo</li><li>Botão de WhatsApp</li><li>Publicação em endereço gratuito</li><li>1 rodada de ajustes</li><li>Prazo estimado: 3 a 5 dias úteis</li></ul><a class="button button-outline" href="#orcamento" data-plan="Essencial">Escolher Essencial ↗</a></article>
+   <article class="price-card featured"><div class="service-number">MAIS COMPLETO</div><h3>Profissional</h3><div class="price">R$ 449</div><p>Mais espaço para apresentar seus serviços, sua empresa e seus diferenciais.</p><ul><li>Até 5 páginas</li><li>Design personalizado</li><li>Layout responsivo</li><li>Botão de WhatsApp</li><li>Formulário de contato</li><li>2 rodadas de ajustes</li><li>Prazo estimado: 5 a 8 dias úteis</li></ul><a class="button button-light" href="#orcamento" data-plan="Profissional">Escolher Profissional ↗</a></article>
+   <article class="price-card"><div class="service-number">VITRINE COMPLETA</div><h3>Premium</h3><div class="price">R$ 699</div><p>Uma apresentação mais completa, com espaço para destacar imagens e trabalhos.</p><ul><li>Até 5 páginas</li><li>Design personalizado</li><li>Galeria de imagens</li><li>Formulário de contato</li><li>Botão de WhatsApp</li><li>3 rodadas de ajustes</li><li>Prazo estimado: 7 a 12 dias úteis</li></ul><a class="button button-outline" href="#orcamento" data-plan="Premium">Escolher Premium ↗</a></article>
   </div>
   <div class="service" style="margin-top:16px;min-height:0"><div class="service-number">OPCIONAL</div><h3 style="margin:12px 0">Manutenção — R$ 59/mês</h3><p>Pequenas alterações de textos e imagens, atualização de informações de contato e até 1 hora de ajustes por mês. Contratação opcional.</p></div>
   <p class="pricing-note">Os valores não incluem domínio próprio, hospedagem paga, loja virtual, sistemas com login ou integrações avançadas. Textos, imagens e logotipo devem ser fornecidos pelo cliente. Recursos adicionais podem ser orçados separadamente. Prazos começam após o recebimento do material e a aprovação do escopo.</p>
@@ -189,18 +214,22 @@ footer{padding:28px 0;border-top:1px solid rgba(255,255,255,.08);color:#838A95;f
  </div></section>
 
  <section id="orcamento"><div class="container">
-  <div class="section-head"><div><div class="eyebrow">Vamos conversar</div><h2>Conte sua ideia.</h2></div><p>Preencha as informações e o WhatsApp será aberto com uma mensagem pronta para a equipe da Prisma.</p></div>
+  <div class="section-head"><div><div class="eyebrow">Vamos conversar</div><h2>Conte sua ideia.</h2></div><p>Conte o que seu negócio precisa. A equipe da Prisma vai responder pelo contato que você informar.</p></div>
   <div class="form-card">
-   <form id="quote-form">
+   <form id="quote-form" method="post" aria-describedby="quote-privacy">
+    <div hidden><label for="quote-website">Deixe este campo em branco</label><input id="quote-website" name="website" tabindex="-1" autocomplete="off"></div>
     <div class="form-layout">
-     <div class="field"><label for="quote-name">Seu nome</label><input id="quote-name" name="nome" maxlength="80" required placeholder="Como podemos chamar você?"></div>
-     <div class="field"><label for="quote-business">Tipo de negócio</label><input id="quote-business" name="negocio" maxlength="100" required placeholder="Ex.: barbearia, loja, profissional..."></div>
+     <div class="field"><label for="quote-name">Seu nome</label><input id="quote-name" name="nome" autocomplete="name" minlength="2" maxlength="80" required placeholder="Como podemos chamar você?"></div>
+     <div class="field"><label for="quote-business">Tipo de negócio</label><input id="quote-business" name="negocio" minlength="2" maxlength="100" required placeholder="Ex.: barbearia, loja, profissional..."></div>
      <div class="field"><label for="quote-service">Serviço desejado</label><select id="quote-service" name="servico" required><option value="">Selecione uma opção</option><option>Site institucional</option><option>Landing page</option><option>Portfólio digital</option><option>Sistema ou funcionalidade personalizada</option><option>Ainda não sei, quero orientação</option></select></div>
-     <div class="field"><label for="quote-contact">Seu telefone ou melhor contato</label><input id="quote-contact" name="contato" maxlength="40" required placeholder="(00) 00000-0000"></div>
+     <div class="field"><label for="quote-contact">Seu telefone ou e-mail</label><input id="quote-contact" name="contato" minlength="5" maxlength="40" required placeholder="Telefone ou e-mail"></div>
     </div>
     <div class="field"><label for="quote-details">Conte um pouco sobre o que você precisa (opcional)</label><textarea id="quote-details" name="detalhes" maxlength="700" placeholder="Descreva sua ideia, funcionalidades ou referências..."></textarea></div>
-    <button class="button button-light form-submit" type="submit">Enviar pedido pelo WhatsApp ↗</button>
-    <p class="form-status" id="quote-status" role="status" aria-live="polite"></p>
+    <button class="button button-light form-submit" type="submit">Enviar pedido de orçamento</button>
+    <p class="form-status" id="quote-status" role="status"></p>
+    <a class="button button-outline" id="quote-whatsapp" target="_blank" rel="noopener" hidden>Abrir mensagem no WhatsApp</a>
+    <p class="review-disclaimer" id="quote-privacy">Usamos seus dados para registrar e responder ao pedido. Veja como tratamos seus dados no <a href="/privacidade">aviso de privacidade</a>.</p>
+    <noscript><p>Envie seu pedido por <a href="mailto:equipe.prismadev@gmail.com">e-mail</a>.</p></noscript>
    </form>
   </div>
  </div></section>
@@ -211,21 +240,22 @@ footer{padding:28px 0;border-top:1px solid rgba(255,255,255,.08);color:#838A95;f
    <div class="review-card">
     <h3>Deixe sua avaliação</h3>
     <p class="form-intro">Conte como foi sua experiência com nosso atendimento ou projeto.</p>
-    <form id="review-form">
-     <div class="field"><label for="review-name">Seu nome</label><input id="review-name" name="nome" maxlength="60" required placeholder="Seu nome"></div>
-     <div class="field"><label>Sua nota</label><div class="rating-picker" role="radiogroup" aria-label="Escolha uma nota de 1 a 5 estrelas">
-      <button class="star-choice" type="button" data-rating="1" aria-label="1 estrela" aria-pressed="false">★</button>
-      <button class="star-choice" type="button" data-rating="2" aria-label="2 estrelas" aria-pressed="false">★</button>
-      <button class="star-choice" type="button" data-rating="3" aria-label="3 estrelas" aria-pressed="false">★</button>
-      <button class="star-choice" type="button" data-rating="4" aria-label="4 estrelas" aria-pressed="false">★</button>
-      <button class="star-choice" type="button" data-rating="5" aria-label="5 estrelas" aria-pressed="false">★</button>
-      <span class="rating-hint" id="rating-hint">Selecione</span>
-     </div></div>
+    <form id="review-form" method="post" aria-describedby="review-privacy">
+     <div hidden><label for="review-website">Deixe este campo em branco</label><input id="review-website" name="website" tabindex="-1" autocomplete="off"></div>
+     <div class="field"><label for="review-name">Seu nome</label><input id="review-name" name="nome" autocomplete="name" minlength="2" maxlength="60" required placeholder="Seu nome"></div>
+     <fieldset class="field rating-field"><legend>Sua nota</legend><div class="rating-picker">
+      <input class="rating-input" type="radio" name="nota" value="1" id="rating-1" required><label class="star-choice" for="rating-1"><span aria-hidden="true">★</span><span class="visually-hidden">1 estrela</span></label>
+      <input class="rating-input" type="radio" name="nota" value="2" id="rating-2" required><label class="star-choice" for="rating-2"><span aria-hidden="true">★</span><span class="visually-hidden">2 estrelas</span></label>
+      <input class="rating-input" type="radio" name="nota" value="3" id="rating-3" required><label class="star-choice" for="rating-3"><span aria-hidden="true">★</span><span class="visually-hidden">3 estrelas</span></label>
+      <input class="rating-input" type="radio" name="nota" value="4" id="rating-4" required><label class="star-choice" for="rating-4"><span aria-hidden="true">★</span><span class="visually-hidden">4 estrelas</span></label>
+      <input class="rating-input" type="radio" name="nota" value="5" id="rating-5" required><label class="star-choice" for="rating-5"><span aria-hidden="true">★</span><span class="visually-hidden">5 estrelas</span></label>
+      <span class="rating-hint" id="rating-hint" aria-hidden="true">Selecione</span>
+     </div></fieldset>
      <div class="field"><label for="review-comment">Seu comentário</label><textarea id="review-comment" name="comentario" minlength="10" maxlength="600" required placeholder="Escreva sobre sua experiência (10 a 600 caracteres)..."></textarea></div>
      <button class="button button-light form-submit" type="submit">Enviar avaliação</button>
      <p class="form-status" id="review-status" role="status" aria-live="polite"></p>
     </form>
-    <p class="review-disclaimer">Ao enviar, você autoriza a Prisma a exibir seu nome e comentário caso a avaliação seja aprovada. Não informe dados pessoais sensíveis.</p>
+    <p class="review-disclaimer" id="review-privacy">Ao enviar, você autoriza a exibição do nome informado, da nota e do comentário se a avaliação for aprovada. Evite incluir dados sensíveis. <a href="/privacidade">Aviso de privacidade</a>.</p>
    </div>
    <div class="review-card">
     <h3>Avaliações publicadas</h3>
@@ -237,275 +267,13 @@ footer{padding:28px 0;border-top:1px solid rgba(255,255,255,.08);color:#838A95;f
  </div></section>
 
  <section id="contato"><div class="container"><div class="contact-panel">
->Conte um pouco sobre o que você precisa. Vamos entender o desafio e pensar em uma solução adequada ao seu momento.</p><p style="margin-top:16px"><a href="mailto:equipe.prismadev@gmail.com">equipe.prismadev@gmail.com</a></p></div>
-  <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><a class="button button-light" href="https://wa.me/554198883968" target="_blank" rel="noopener">Conversar pelo WhatsApp <span aria-hidden="true">↗</span></a><a class="button button-outline" href="mailto:equipe.prismadev@gmail.com">Enviar e-mail <span aria-hidden="true">↗</span></a></div>
+  <div><div class="eyebrow">Vamos tirar sua ideia do papel?</div><h2>Seu próximo projeto<br>começa com uma conversa.</h2><p>Conte um pouco sobre o que você precisa. Vamos entender o desafio e pensar em uma solução adequada ao seu momento.</p><p style="margin-top:16px"><a href="mailto:equipe.prismadev@gmail.com">equipe.prismadev@gmail.com</a></p></div>
+  <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><a class="button button-light" href="#orcamento">Pedir orçamento <span aria-hidden="true">↗</span></a><a class="button button-outline" id="contact-whatsapp" target="_blank" rel="noopener" hidden>Conversar pelo WhatsApp <span aria-hidden="true">↗</span></a><a class="button button-outline" href="mailto:equipe.prismadev@gmail.com">Enviar e-mail <span aria-hidden="true">↗</span></a></div>
  </div></div></section>
 </main>
-<footer><div class="container footer-inner"><span>© 2026 Prisma Desenvolvimento. Todos os direitos reservados.</span><span>Presença digital feita com intenção.</span></div></footer>
+<footer><div class="container footer-inner"><span>© 2026 Prisma Desenvolvimento. Todos os direitos reservados.</span><a href="/privacidade">Aviso de privacidade</a></div></footer>
 </div>
 
-<script>
-/* Configuração pública do Supabase. Nunca coloque a service_role/secret key aqui. */
-const SUPABASE_URL = "https://modmykuoqzdqbbazfmrw.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_cSwOhR7F5dgRVnIyU4Rg4w_Jkz04dOE";
-const WHATSAPP_NUMBER = "554198883968";
-
-const apiHeaders = {
-  apikey: SUPABASE_PUBLISHABLE_KEY
-};
-
-function setStatus(elementId, message, isError = false) {
-  const element = document.getElementById(elementId);
-  element.textContent = message;
-  element.style.color = isError ? "#F0A5A5" : "#BFD8C4";
-}
-
-/* Formulário de orçamento: prepara a mensagem e abre o WhatsApp. */
-document.getElementById("quote-form").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  if (!form.reportValidity()) return;
-
-  const data = new FormData(form);
-  const lead = {
-    nome: data.get("nome").trim(),
-    negocio: data.get("negocio").trim(),
-    servico: data.get("servico"),
-    contato: data.get("contato").trim(),
-    detalhes: data.get("detalhes").trim() || null
-  };
-  const message = [
-    "Olá, Prisma! Gostaria de solicitar um orçamento.",
-    "",
-    `Nome: ${lead.nome}`,
-    `Tipo de negócio: ${lead.negocio}`,
-    `Serviço desejado: ${lead.servico}`,
-    `Contato: ${lead.contato}`,
-    lead.detalhes ? `Detalhes: ${lead.detalhes}` : ""
-  ].filter(Boolean).join("\n");
-
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-  const submitButton = form.querySelector('button[type="submit"]');
-
-  // Abre o WhatsApp imediatamente no clique, antes da chamada ao banco,
-  // evitando que o navegador bloqueie a abertura após o await do fetch.
-  const whatsappWindow = window.open(whatsappUrl, "_blank");
-  submitButton.disabled = true;
-  setStatus("quote-status", "Abrindo o WhatsApp e registrando sua solicitação...");
-
-  try {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/mensagens`, {
-      method: "POST",
-      headers: {
-        ...apiHeaders,
-        "Content-Type": "application/json",
-        "Prefer": "return=minimal"
-      },
-      body: JSON.stringify(lead)
-    });
-
-    if (!response.ok) {
-      const details = await response.text();
-      throw new Error(details || "Não foi possível registrar a solicitação.");
-    }
-
-    form.reset();
-    if (!whatsappWindow) {
-      // Se o navegador bloquear a nova aba, usa a própria aba como alternativa.
-      window.location.href = whatsappUrl;
-      return;
-    }
-    setStatus("Pedido registrado no painel. Confira o WhatsApp e toque em Enviar para concluir o contato.");
-  } catch (error) {
-    console.error("Erro ao registrar pedido:", error);
-    setStatus("O WhatsApp foi aberto, mas não conseguimos registrar o pedido no painel. Você ainda pode enviar a mensagem pelo WhatsApp.", true);
-    if (!whatsappWindow) {
-      setStatus("O navegador bloqueou a nova aba. Clique novamente e permita pop-ups para abrir o WhatsApp.", true);
-    }
-  } finally {
-    submitButton.disabled = false;
-  }
-});
-
-/* Sistema de estrelas e envio de avaliações pendentes para o Supabase. */
-let selectedRating = 0;
-const starButtons = [...document.querySelectorAll(".star-choice")];
-
-function updateStars() {
-  starButtons.forEach((button) => {
-    const value = Number(button.dataset.rating);
-    button.classList.toggle("active", value <= selectedRating);
-    button.setAttribute("aria-pressed", String(value === selectedRating));
-  });
-  document.getElementById("rating-hint").textContent =
-    selectedRating ? `${selectedRating} de 5 estrelas` : "Selecione";
-}
-
-starButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    selectedRating = Number(button.dataset.rating);
-    updateStars();
-  });
-});
-
-function renderStars(rating) {
-  return "★".repeat(rating) + "☆".repeat(5 - rating);
-}
-
-function formatDate(dateValue) {
-  const date = new Date(dateValue);
-  if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" }).format(date);
-}
-
-function renderReviews(reviews) {
-  const list = document.getElementById("reviews-list");
-  const count = reviews.length;
-  document.getElementById("review-count").textContent =
-    count === 1 ? "1 avaliação publicada" : `${count} avaliações publicadas`;
-
-  if (!count) {
-    document.getElementById("review-average").textContent = "—";
-    document.getElementById("review-average-stars").textContent = "☆☆☆☆☆";
-    list.replaceChildren();
-    const empty = document.createElement("p");
-    empty.className = "empty-reviews";
-    empty.textContent = "Ainda não há avaliações publicadas. Seja a primeira pessoa a compartilhar sua experiência!";
-    list.appendChild(empty);
-    return;
-  }
-
-  const average = reviews.reduce((sum, review) => sum + Number(review.nota), 0) / count;
-  document.getElementById("review-average").textContent = average.toFixed(1).replace(".", ",");
-  document.getElementById("review-average-stars").textContent = renderStars(Math.round(average));
-  list.replaceChildren();
-
-  reviews.forEach((review) => {
-    const article = document.createElement("article");
-    article.className = "review-item";
-
-    const top = document.createElement("div");
-    top.className = "review-item-top";
-    const name = document.createElement("span");
-    name.className = "review-name";
-    name.textContent = review.nome;
-    const date = document.createElement("span");
-    date.className = "review-date";
-    date.textContent = formatDate(review.criado_em);
-    top.append(name, date);
-
-    const stars = document.createElement("div");
-    stars.className = "review-item-stars";
-    stars.setAttribute("aria-label", `${review.nota} de 5 estrelas`);
-    stars.textContent = renderStars(Number(review.nota));
-
-    const comment = document.createElement("p");
-    comment.className = "review-comment";
-    comment.textContent = review.comentario;
-
-    article.append(top, stars, comment);
-    list.appendChild(article);
-  });
-}
-
-async function loadReviews() {
-  const list = document.getElementById("reviews-list");
-  try {
-    const response = await fetch(
-      `${SUPABASE_URL}/rest/v1/avaliacoes?select=id,nome,nota,comentario,criado_em&aprovado=eq.true&order=criado_em.desc&limit=30`,
-      { headers: apiHeaders }
-    );
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const reviews = await response.json();
-    renderReviews(reviews);
-  } catch (error) {
-    console.error("Erro ao carregar avaliações:", error);
-    list.replaceChildren();
-    const message = document.createElement("p");
-    message.className = "empty-reviews";
-    message.textContent = "Não foi possível carregar as avaliações agora. Tente novamente mais tarde.";
-    list.appendChild(message);
-    document.getElementById("review-count").textContent = "Falha ao carregar";
-  }
-}
-
-document.getElementById("review-form").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  if (!form.reportValidity()) return;
-
-  if (!selectedRating) {
-    setStatus("review-status", "Selecione uma nota de 1 a 5 estrelas.", true);
-    return;
-  }
-
-  const submitButton = form.querySelector('button[type="submit"]');
-  const data = new FormData(form);
-  const payload = {
-    nome: data.get("nome").trim(),
-    nota: selectedRating,
-    comentario: data.get("comentario").trim()
-  };
-
-  submitButton.disabled = true;
-  submitButton.textContent = "Enviando...";
-  setStatus("review-status", "Enviando sua avaliação...");
-
-  try {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/avaliacoes`, {
-      method: "POST",
-      headers: {
-        ...apiHeaders,
-        "Content-Type": "application/json",
-        Prefer: "return=minimal"
-      },
-      body: JSON.stringify(payload)
-    });
-
-    if (!response.ok) {
-      const details = await response.text();
-      throw new Error(`HTTP ${response.status}: ${details}`);
-    }
-
-    form.reset();
-    selectedRating = 0;
-
-    updateStars();
-    setStatus("review-status", "Avaliação enviada! Ela ficará visível após a aprovação da equipe da Prisma.");
-  } catch (error) {
-    console.error("Erro ao enviar avaliação:", error);
-    setStatus("review-status", "Não foi possível enviar agora. Confira sua conexão e tente novamente.", true);
-  } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = "Enviar avaliação";
-  }
-});
-
-loadReviews();
-  // Máscara automática de telefone
-const phoneInput = document.getElementById("quote-contact");
-
-phoneInput.addEventListener("input", function () {
-  let numbers = this.value.replace(/\D/g, "").slice(0, 11);
-
-  if (numbers.length > 10) {
-    numbers = numbers.replace(
-      /^(\d{2})(\d{5})(\d{0,4}).*/,
-      "($1) $2-$3"
-    );
-  } else if (numbers.length > 6) {
-    numbers = numbers.replace(
-      /^(\d{2})(\d{4})(\d{0,4}).*/,
-      "($1) $2-$3"
-    );
-  } else if (numbers.length > 2) {
-    numbers = numbers.replace(/^(\d{2})(\d+)/, "($1) $2");
-  } else if (numbers.length > 0) {
-    numbers = numbers.replace(/^(\d*)/, "($1");
-  }
-
-  this.value = numbers;
-});
-</script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
