@@ -1,6 +1,14 @@
 {
   "buildCommand": "node scripts/build-static.mjs --vercel",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "prisma-desenvolvimento.vercel.app" }],
+      "destination": "https://prisma-desenvolvimento.pages.dev/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [{ "source": "/privacidade", "destination": "/privacidade.html" }],
   "headers": [
     {
