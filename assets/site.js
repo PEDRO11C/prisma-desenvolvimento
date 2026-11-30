@@ -1,7 +1,27 @@
 /* Configuração pública do Supabase. Nunca coloque a service_role/secret key aqui. */
 const SUPABASE_URL = "https://modmykuoqzdqbbazfmrw.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_cSwOhR7F5dgRVnIyU4Rg4w_Jkz04dOE";
-const WHATSAPP_NUMBER = "554198883968";
+// Preencha com o número comercial confirmado, incluindo o código do país e o DDD.
+const WHATSAPP_NUMBER = "";
+const whatsappBase = /^55[1-9][0-9]9[0-9]{8}$/.test(WHATSAPP_NUMBER)
+  ? `https://wa.me/${WHATSAPP_NUMBER}`
+  : null;
+
+if (whatsappBase) {
+  const contactWhatsapp = document.getElementById("contact-whatsapp");
+  contactWhatsapp.href = whatsappBase;
+  contactWhatsapp.hidden = false;
+}
+
+const quoteDetails = document.getElementById("quote-details");
+document.querySelectorAll("[data-plan]").forEach(link => {
+  link.addEventListener("click", () => {
+    const selectedPlan = `Tenho interesse no plano ${link.dataset.plan}.`;
+    if (!quoteDetails.value || /^Tenho interesse no plano (Essencial|Profissional|Premium)\.$/.test(quoteDetails.value)) {
+      quoteDetails.value = selectedPlan;
+    }
+  });
+});
 
 const apiHeaders = {
   apikey: SUPABASE_PUBLISHABLE_KEY
@@ -54,22 +74,12 @@ document.getElementById("quote-form").addEventListener("submit", async (event) =
     setStatus("quote-status", "Confira seu nome, o tipo de negócio e o contato.", true);
     return;
   }
-  const message = [
-    "Olá, Prisma! Gostaria de solicitar um orçamento.",
-    "",
-    `Nome: ${lead.nome}`,
-    `Tipo de negócio: ${lead.negocio}`,
-    `Serviço desejado: ${lead.servico}`,
-    `Contato: ${lead.contato}`,
-    lead.detalhes ? `Detalhes: ${lead.detalhes}` : ""
-  ].filter(Boolean).join("\n");
-
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-  whatsappLink.href = whatsappUrl;
-  const whatsappWindow = window.open("about:blank", "_blank");
-  if (whatsappWindow) {
-    whatsappWindow.opener = null;
-    whatsappWindow.location.replace(whatsappUrl);
+  if (whatsappBase) {
+    const message = [
+      "Olá, Prisma! Enviei um pedido de orçamento pelo site e gostaria de conversar.",
+      `Serviço desejado: ${lead.servico}`
+    ].join("\n");
+    whatsappLink.href = `${whatsappBase}?text=${encodeURIComponent(message)}`;
   }
   submitButton.disabled = true;
   setStatus("quote-status", "Registrando sua solicitação...");
@@ -77,15 +87,17 @@ document.getElementById("quote-form").addEventListener("submit", async (event) =
   try {
     await sendForm("mensagens", lead);
     form.reset();
-    setStatus("quote-status", whatsappWindow
-      ? "Pedido registrado. Confira a mensagem no WhatsApp e toque em Enviar."
-      : "Pedido registrado. Use o botão abaixo para abrir a mensagem no WhatsApp.");
+    setStatus("quote-status", whatsappBase
+      ? "Pedido registrado. Se quiser continuar pelo WhatsApp, use o botão abaixo."
+      : "Pedido registrado. Vamos responder pelo contato informado.");
   } catch (error) {
-    setStatus("quote-status", error.status === 429
-      ? "O limite de envios foi atingido ou este pedido já foi registrado. Você pode continuar pelo WhatsApp."
-      : "Não foi possível registrar o pedido. Você pode continuar pelo WhatsApp ou por e-mail.", true);
+    const alternative = whatsappBase ? " pelo WhatsApp ou por e-mail" : " por e-mail";
+    const message = error.status === 429
+      ? "O limite de envios foi atingido ou este pedido já foi registrado."
+      : "Não foi possível registrar o pedido.";
+    setStatus("quote-status", `${message} Você pode entrar em contato${alternative}.`, true);
   } finally {
-    whatsappLink.hidden = false;
+    whatsappLink.hidden = !whatsappBase;
     submitButton.disabled = false;
   }
 });
