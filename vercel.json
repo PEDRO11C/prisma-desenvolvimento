@@ -3,6 +3,12 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "prisma-desenvolvimento.vercel.app" }],
+      "destination": "https://prisma-desenvolvimento.pages.dev/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "prisma-desenvolvimento.vercel.app" }],
       "destination": "https://prisma-desenvolvimento.pages.dev/:path*",
