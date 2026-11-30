@@ -1,8 +1,7 @@
 /* Configuração pública do Supabase. Nunca coloque a service_role/secret key aqui. */
 const SUPABASE_URL = "https://modmykuoqzdqbbazfmrw.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_cSwOhR7F5dgRVnIyU4Rg4w_Jkz04dOE";
-// Preencha com o número comercial confirmado, incluindo o código do país e o DDD.
-const WHATSAPP_NUMBER = "";
+const WHATSAPP_NUMBER = "5541998883968";
 const whatsappBase = /^55[1-9][0-9]9[0-9]{8}$/.test(WHATSAPP_NUMBER)
   ? `https://wa.me/${WHATSAPP_NUMBER}`
   : null;
