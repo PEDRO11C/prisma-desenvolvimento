@@ -7,6 +7,28 @@
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.side{transition:none}}
 </style></head><body>
-<section id="login" class="login"><div class="loginbox"><div class="brand"><i>P.</i> PRISMA <span class="muted">DESENVOLVIMENTO</span></div><h1>Painel administrativo</h1><p class="muted">Acesso exclusivo à equipe autorizada.</p><form id="login-form" method="post"><div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn primary" type="submit" style="width:100%">Entrar</button><div role="status" id="login-error" class="error"></div></form></div></section>
-<div id="app" class="app hidden"><aside id="side" class="side"><div class="brand"><i>P.</i> PRISMA <span class="muted">ADMIN</span></div><div><div class="navlabel">Gestão</div><nav class="nav" id="nav"><button class="active" data-page="dashboard">⌂　Dashboard</button><button data-page="clientes">♙　Clientes</button><button data-page="projetos">▧　Projetos</button><button data-page="financeiro">＄　Financeiro</button><button data-page="despesas">▤　Despesas</button><button data-page="avaliacoes">★　Avaliações <span id="pending" class="status">0</span></button><button data-page="mensagens">✉　Mensagens <span id="messages-badge" class="status">0</span></button><button data-page="notificacoes">♧　Notificações <span id="notifications-badge" class="status">0</span></button><button data-page="configuracoes">⚙　Configurações</button></nav></div><div class="sidefoot"><div id="who" class="muted" style="font-size:11px;overflow-wrap:anywhere"></div><button id="logout" class="btn" style="width:100%;margin-top:12px">Sair</button></div></aside><main class="main"><header class="top"><div><button id="menu" class="btn mobile" aria-label="Menu do painel" aria-controls="side" aria-expanded="false">☰</button> <span class="muted">Prisma / <b id="crumb">Dashboard</b></span></div><span class="muted">Área administrativa</span></header><div id="view" class="content"></div></main></div>
+<section id="login" class="login"><div class="loginbox"><div class="brand"><i>P.</i> PRISMA <span class="muted">DESENVOLVIMENTO</span></div><h1>Painel administrativo</h1><p class="muted">Acesso exclusivo à equipe autorizada.</p><form id="login-form" method="post"><div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn primary" type="submit" style="width:100%">Entrar</button><div role="status" id="login-error" class="error"></div></form>
+<form id="mfa-login" class="hidden" method="post">
+  <p>Digite o código de seis dígitos do aplicativo autenticador.</p>
+  <div class="field"><label for="mfa-login-code">Código do autenticador</label>
+    <input id="mfa-login-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+  </div>
+  <button class="btn primary" type="submit">Confirmar acesso</button>
+  <button id="mfa-logout" class="btn" type="button">Voltar ao login</button>
+  <p id="mfa-login-status" class="error" role="status"></p>
+</form></div></section>
+<div id="app" class="app hidden"><aside id="side" class="side"><div class="brand"><i>P.</i> PRISMA <span class="muted">ADMIN</span></div><div><div class="navlabel">Gestão</div><nav class="nav" id="nav"><button class="active" data-page="dashboard">⌂　Dashboard</button><button data-page="clientes">♙　Clientes</button><button data-page="projetos">▧　Projetos</button><button data-page="financeiro">＄　Financeiro</button><button data-page="despesas">▤　Despesas</button><button data-page="avaliacoes">★　Avaliações <span id="pending" class="status">0</span></button><button data-page="mensagens">✉　Mensagens <span id="messages-badge" class="status">0</span></button><button data-page="notificacoes">♧　Notificações <span id="notifications-badge" class="status">0</span></button><button data-page="configuracoes">⚙　Configurações</button><button id="mfa-open" class="btn" type="button">Verificação em duas etapas</button></nav></div><div class="sidefoot"><div id="who" class="muted" style="font-size:11px;overflow-wrap:anywhere"></div><button id="logout" class="btn" style="width:100%;margin-top:12px">Sair</button></div></aside><main class="main"><header class="top"><div><button id="menu" class="btn mobile" aria-label="Menu do painel" aria-controls="side" aria-expanded="false">☰</button> <span class="muted">Prisma / <b id="crumb">Dashboard</b></span></div><span class="muted">Área administrativa</span></header><div id="view" class="content"></div></main></div>
+<dialog id="mfa-settings" class="loginbox" aria-labelledby="mfa-title">
+  <h2 id="mfa-title">Verificação em duas etapas</h2>
+  <p id="mfa-setup-status" role="status"></p>
+  <form id="mfa-setup" class="hidden" method="post">
+    <p>No Google Authenticator, toque em + e escaneie este QR code. Depois, digite o código de seis dígitos abaixo.</p>
+    <img id="mfa-qr" alt="QR code privado para configurar o autenticador" width="200" height="200">
+    <div class="field"><label for="mfa-setup-code">Código do autenticador</label>
+      <input id="mfa-setup-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+    </div>
+    <button class="btn primary" type="submit">Ativar verificação</button>
+  </form>
+  <form method="dialog"><button class="btn" type="submit">Fechar</button></form>
+</dialog>
 <script defer src="/assets/painel.js"></script></body></html>
