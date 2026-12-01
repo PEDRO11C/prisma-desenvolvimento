@@ -12,13 +12,11 @@ if (whatsappBase) {
   contactWhatsapp.hidden = false;
 }
 
-const quoteDetails = document.getElementById("quote-details");
+const quotePlans = new Set(["Essencial", "Profissional", "Premium"]);
+const quotePlan = document.getElementById("quote-plan");
 document.querySelectorAll("[data-plan]").forEach(link => {
   link.addEventListener("click", () => {
-    const selectedPlan = `Tenho interesse no plano ${link.dataset.plan}.`;
-    if (!quoteDetails.value || /^Tenho interesse no plano (Essencial|Profissional|Premium)\.$/.test(quoteDetails.value)) {
-      quoteDetails.value = selectedPlan;
-    }
+    if (quotePlans.has(link.dataset.plan)) quotePlan.value = link.dataset.plan;
   });
 });
 
@@ -62,21 +60,26 @@ document.getElementById("quote-form").addEventListener("submit", async (event) =
   whatsappLink.hidden = true;
   if (formHasSpamTrap(data, "quote-status")) return;
 
+  const plan = data.get("plano");
+  const selectedPlan = quotePlans.has(plan) ? plan : "";
+  const service = data.get("servico");
   const lead = {
     nome: data.get("nome").trim(),
     negocio: data.get("negocio").trim(),
-    servico: data.get("servico"),
+    // Keep the existing database contract and the full notes field.
+    servico: service && selectedPlan ? `${service} | Plano: ${selectedPlan}` : service,
     contato: data.get("contato").trim(),
     detalhes: data.get("detalhes").trim() || null
   };
-  if (lead.nome.length < 2 || lead.negocio.length < 2 || lead.contato.length < 5) {
+  if (!service || lead.nome.length < 2 || lead.negocio.length < 2 || lead.contato.length < 5) {
     setStatus("quote-status", "Confira seu nome, o tipo de negócio e o contato.", true);
     return;
   }
   if (whatsappBase) {
     const message = [
       "Olá, Prisma! Enviei um pedido de orçamento pelo site e gostaria de conversar.",
-      `Serviço desejado: ${lead.servico}`
+      `Serviço desejado: ${service}`,
+      ...(selectedPlan ? [`Plano: ${selectedPlan}`] : [])
     ].join("\n");
     whatsappLink.href = `${whatsappBase}?text=${encodeURIComponent(message)}`;
   }
