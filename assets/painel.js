@@ -91,6 +91,7 @@ $('login-form').addEventListener('submit',async event=>{
  try {
   const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
   if(error)throw error;
+  $('password').value='';
   await init();
  } catch {
   $('login-error').textContent='Falha no acesso. Confira e-mail e senha e tente novamente.';
@@ -98,13 +99,15 @@ $('login-form').addEventListener('submit',async event=>{
   button.disabled=false;
  }
 });
-$('logout').onclick=async()=>{
+async function logout(){
  const {error}=await db.auth.signOut({scope:'local'});
  if(error){alert('Não foi possível encerrar a sessão. Tente novamente.');return;}
  closePanel();
  $('login-form').reset();
  $('email').focus();
-};
+}
+$('logout').onclick=logout;
+$('mfa-logout').onclick=logout;
 $('nav').onclick=e=>{let b=e.target.closest('[data-page]');if(b){render(b.dataset.page);setMenu(false,false);$('view').querySelector('h1')?.focus();}};
 document.addEventListener('click',async e=>{
  const edit=e.target.closest('#view [data-client-edit]');
@@ -189,6 +192,12 @@ document.addEventListener('submit',async e=>{
 let authCheck=0;
 function closePanel(){
  authCheck++;
+ loginFactor=null;
+ $('mfa-login').classList.add('hidden');
+ $('mfa-login').reset();
+ $('mfa-login-status').textContent='';
+ $('login-form').classList.remove('hidden');
+ $('mfa-settings').close();
  const channel=adminRealtime;
  adminRealtime=null;
  if(channel)queueMicrotask(()=>{void db.removeChannel(channel);});
@@ -198,6 +207,94 @@ function closePanel(){
  $('view').replaceChildren();
  setMenu(false,false);
 }
+
+let loginFactor=null;
+let setupFactor=null;
+const factorName='Prisma Desenvolvimento';
+const mfaDialog=$('mfa-settings');
+const mfaSetup=$('mfa-setup');
+
+async function listMfaFactors(){
+ const {data,error}=await db.auth.mfa.listFactors();
+ if(error)throw error;
+ return data;
+}
+
+$('mfa-open').onclick=async()=>{
+ const button=$('mfa-open');
+ if(button.disabled)return;
+ button.disabled=true;
+ $('mfa-setup-status').textContent='Consultando configuração…';
+ mfaDialog.showModal();
+ const operation=authCheck;
+ try{
+  const factors=await listMfaFactors();
+  if(operation!==authCheck||!mfaDialog.open)return;
+  if(factors.totp.length){
+   $('mfa-setup-status').textContent='Seu autenticador já está ativo. Teste um novo login antes de depender dele.';
+   return;
+  }
+  for(const pending of factors.all.filter(factor=>factor.status==='unverified'&&factor.factor_type==='totp'&&factor.friendly_name===factorName)){
+   const {error}=await db.auth.mfa.unenroll({factorId:pending.id});
+   if(error)throw error;
+  }
+  if(operation!==authCheck||!mfaDialog.open)return;
+  const {data,error}=await db.auth.mfa.enroll({factorType:'totp',friendlyName:factorName});
+  if(error)throw error;
+  if(operation!==authCheck||!mfaDialog.open)return;
+  const qr=data.totp.qr_code;
+  if(!/^data:image\/svg\+xml(?:;[^,]+)?,/.test(qr))throw new Error('QR inválido');
+  setupFactor=data.id;
+  $('mfa-qr').src=qr;
+  $('mfa-setup-status').textContent='';
+  mfaSetup.classList.remove('hidden');
+  $('mfa-setup-code').focus();
+ }catch{
+  if(mfaDialog.open)$('mfa-setup-status').textContent='Não foi possível preparar o autenticador. Feche e tente novamente.';
+ }finally{
+  button.disabled=false;
+ }
+};
+
+mfaDialog.addEventListener('close',()=>{
+ setupFactor=null;
+ $('mfa-qr').removeAttribute('src');
+ mfaSetup.reset();
+ mfaSetup.classList.add('hidden');
+});
+
+async function confirmMfa(form,factorId,status,onSuccess){
+ const button=form.querySelector('button[type="submit"]');
+ if(!factorId||button.disabled)return;
+ button.disabled=true;
+ status.textContent='Verificando…';
+ try{
+  const code=form.querySelector('input').value;
+  const {error}=await db.auth.mfa.challengeAndVerify({factorId,code});
+  if(error)throw error;
+  form.reset();
+  await onSuccess();
+ }catch{
+  status.textContent='Não foi possível confirmar. Use o código mais recente do aplicativo e tente novamente.';
+ }finally{
+  button.disabled=false;
+ }
+}
+
+mfaSetup.addEventListener('submit',event=>{
+ event.preventDefault();
+ void confirmMfa(mfaSetup,setupFactor,$('mfa-setup-status'),()=>{
+  setupFactor=null;
+  $('mfa-qr').removeAttribute('src');
+  mfaSetup.classList.add('hidden');
+  $('mfa-setup-status').textContent='Autenticador ativado. Encerre a sessão e entre novamente para testar.';
+ });
+});
+
+$('mfa-login').addEventListener('submit',event=>{
+ event.preventDefault();
+ void confirmMfa(event.currentTarget,loginFactor,$('mfa-login-status'),init);
+});
 
 async function init(){
  const check=++authCheck;
@@ -213,6 +310,32 @@ async function init(){
    : 'Esta conta não está autorizada a acessar o painel.';
   return;
  }
+ try{
+  const {data:level,error}=await db.auth.mfa.getAuthenticatorAssuranceLevel();
+  if(error)throw error;
+  if(check!==authCheck)return;
+  if(level.currentLevel!=='aal2'&&level.nextLevel==='aal2'){
+   const factors=await listMfaFactors();
+   if(check!==authCheck)return;
+   loginFactor=factors.totp[0]?.id;
+   if(!loginFactor)throw new Error('Autenticador indisponível');
+   $('app').classList.add('hidden');
+   $('login').classList.remove('hidden');
+   $('login-form').classList.add('hidden');
+   $('mfa-login').classList.remove('hidden');
+   $('mfa-login-status').textContent='';
+   $('mfa-login-code').focus();
+   return;
+  }
+ }catch{
+  if(check!==authCheck)return;
+  await db.auth.signOut({scope:'local'});
+  closePanel();
+  $('login-error').textContent='Não foi possível verificar a segurança da sessão. Entre novamente.';
+  return;
+ }
+ $('mfa-login').classList.add('hidden');
+ $('login-form').classList.remove('hidden');
  $('who').textContent=user.email;
  $('login-error').textContent='';
  $('login').classList.add('hidden');
